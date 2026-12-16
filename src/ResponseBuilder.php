@@ -9,12 +9,12 @@ use Swis\Http\Fixture\ResponseBuilder as BaseResponseBuilder;
 class ResponseBuilder extends BaseResponseBuilder
 {
     /**
-     * @param \Psr\Http\Message\RequestInterface $request
+     * @param RequestInterface $request
      *
      * @throws \RuntimeException
      * @throws \Swis\Http\Fixture\MockNotFoundException
      *
-     * @return \GuzzleHttp\Psr7\Response
+     * @return Response
      */
     public function build(RequestInterface $request): Response
     {
