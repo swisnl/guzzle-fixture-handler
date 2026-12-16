@@ -6,7 +6,17 @@ Updates should follow the [Keep a CHANGELOG](http://keepachangelog.com/) princip
 
 ## Unreleased
 
-- Nothing
+### Added
+- Added support for Guzzle 8.
+
+### Changed
+- `Swis\Guzzle\Fixture\Handler` no longer extends `GuzzleHttp\Handler\MockHandler`, as it is final in Guzzle 8. It now wraps a `MockHandler` instance and keeps the same public API (`append`, `getLastRequest`, `getLastOptions`, `count` and `reset`), but `instanceof MockHandler` checks no longer pass.
+- Bumped minimum versions to `guzzlehttp/guzzle` 7.4.5, `guzzlehttp/psr7` 2.4.5 and `swisnl/php-http-fixture-client` 3.3.0 (which casts scalar header values in fixtures to strings, as Guzzle PSR-7 3.x only accepts string header values).
+
+### Removed
+- Dropped PHP 7.4 support, as required by `swisnl/php-http-fixture-client` 3.3.
+- Dropped Guzzle 6 support.
+- Removed `http-interop/http-factory-guzzle` dependency, as Guzzle PSR-7 2.x+ provides PSR-17 factories itself.
 
 ## [3.0.0] - 2022-01-10
 
